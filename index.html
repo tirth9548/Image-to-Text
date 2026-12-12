@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Textify AI – Turn Any Image Into Editable Text</title>
+  <meta name="description" content="Extract text from JPG and PNG images instantly with powerful OCR. Upload, paste, copy and download your text.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to converter</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#home" class="brand" aria-label="Textify AI home">
+        <span class="logo"><i data-lucide="scan-text"></i></span> Textify AI
+      </a>
+      <nav id="menu" class="links" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Switch to light theme" title="Toggle theme"><i data-lucide="sun"></i></button>
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Turn Any Image Into Editable Text</h1>
+          <p class="sub">Extract text from images instantly with powerful OCR technology. Upload, scan, copy, and download your text in seconds.</p>
+          <div class="cta">
+            <a href="#app" class="btn primary"><i data-lucide="sparkles"></i> Start Extracting</a>
+            <a href="#features" class="btn ghost">Explore Features</a>
+          </div>
+          <p class="hint"><i data-lucide="shield-check"></i> Your images are read in your browser and never uploaded.</p>
+        </div>
+        <div class="demo glass" aria-hidden="true">
+          <div class="demo-img">
+            <span class="scanline"></span>
+            <i></i><i></i><i class="s"></i><i></i><i class="s"></i>
+          </div>
+          <i data-lucide="arrow-down" class="demo-arrow"></i>
+          <div class="demo-txt"><b>Invoice #2048</b><br>Total due: $1,280.00<br>Payment within 14 days</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" class="wrap tool">
+      <div class="panel glass">
+        <div class="panel-head">
+          <div>
+            <h2>Image to text converter</h2>
+            <p class="muted">JPG, JPEG or PNG · up to <span id="limits">10 images, 10 MB each</span></p>
+          </div>
+          <label class="lang"><span>Language</span>
+            <select id="lang" aria-label="OCR language"><option value="eng">English</option></select>
+          </label>
+        </div>
+
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Upload images. Drop files, click to browse, or paste with Ctrl+V">
+          <div class="drop-icon"><i data-lucide="image-up"></i></div>
+          <p class="drop-title">Drop images here</p>
+          <p class="muted">or browse your computer, or press <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste</p>
+          <div class="drop-btns">
+            <button type="button" class="btn primary sm" id="browseBtn"><i data-lucide="folder-open"></i> Browse images</button>
+            <button type="button" class="btn ghost sm" id="pasteBtn"><i data-lucide="clipboard-paste"></i> Paste from clipboard</button>
+          </div>
+          <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
+          <input id="replaceInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+        </div>
+
+        <div id="progress" class="progress" hidden aria-live="polite">
+          <div class="bar"><span id="barFill"></span></div>
+          <p id="progressText" class="muted">Uploading…</p>
+        </div>
+
+        <div id="toolbar" class="toolbar" hidden>
+          <span id="count" class="muted"></span>
+          <div class="toolbar-btns">
+            <button class="btn ghost sm" id="clearBtn"><i data-lucide="trash-2"></i> Clear all</button>
+            <button class="btn primary sm" id="extractBtn"><i data-lucide="scan-text"></i> Extract text</button>
+          </div>
+        </div>
+
+        <div id="list" class="list"></div>
+
+        <div id="summary" class="summary" hidden>
+          <div class="stat"><b id="sWords">0</b><span>words</span></div>
+          <div class="stat"><b id="sChars">0</b><span>characters</span></div>
+          <div class="stat"><b id="sConf">0%</b><span>avg. confidence</span></div>
+          <div class="summary-btns">
+            <button class="btn ghost sm" id="copyAll"><i data-lucide="copy"></i> Copy all</button>
+            <button class="btn primary sm" id="downloadAll"><i data-lucide="download"></i> Download .txt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="wrap section">
+      <h2>Everything you need to digitize text</h2>
+      <p class="muted lead">Powered by Tesseract.js with built-in image cleanup for cleaner, more accurate results. Everything runs on your device.</p>
+      <div class="feat-grid">
+        <article class="card"><i data-lucide="scan-line"></i><h3>Accuracy-first OCR</h3><p>Images are upscaled, denoised, straightened and binarized. The best result of several passes is kept.</p></article>
+        <article class="card"><i data-lucide="layers"></i><h3>Batch processing</h3><p>Select several images at once and get separate, editable text for each of them.</p></article>
+        <article class="card"><i data-lucide="clipboard-paste"></i><h3>Paste screenshots</h3><p>Copy any image and press Ctrl + V anywhere on the page. No saving required.</p></article>
+        <article class="card"><i data-lucide="languages"></i><h3>Multiple languages</h3><p>Read English, Hindi, Telugu, Spanish and French text. Language data downloads once, then is cached.</p></article>
+        <article class="card"><i data-lucide="gauge"></i><h3>Confidence score</h3><p>See how sure the engine is about each image, so you know what to double-check.</p></article>
+        <article class="card"><i data-lucide="download"></i><h3>Copy or download</h3><p>Edit the result in place, copy it, or save it as a plain .txt file.</p></article>
+      </div>
+    </section>
+
+    <section id="how" class="wrap section">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><div><h3>Add your images</h3><p>Drag, browse or paste JPG and PNG files.</p></div></li>
+        <li><span class="n">2</span><div><h3>Extract</h3><p>Your browser cleans each image and reads the text.</p></div></li>
+        <li><span class="n">3</span><div><h3>Copy or download</h3><p>Fix anything you like, then export.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="about" class="wrap section about glass">
+      <h2>About Textify AI</h2>
+      <p>Textify AI is a lightweight OCR tool for students, teams and anyone who is tired of retyping. All text recognition happens inside your browser with Tesseract.js, so your images never leave your device.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-inner">
+      <span class="brand"><span class="logo"><i data-lucide="scan-text"></i></span> Textify AI</span>
+      <nav class="links" aria-label="Footer"><a href="#features">Features</a><a href="#how">How It Works</a><a href="#about">About</a></nav>
+      <span class="muted">© <span id="year"></span> Textify AI. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

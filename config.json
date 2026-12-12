@@ -1,0 +1,43 @@
+{
+  "app": {
+    "name": "Textify AI"
+  },
+  "upload": {
+    "max_files": 10,
+    "max_file_size_mb": 10,
+    "allowed_extensions": [
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  "ocr": {
+    "default_language": "eng",
+    "languages": [
+      {
+        "code": "eng",
+        "name": "English"
+      },
+      {
+        "code": "hin",
+        "name": "Hindi"
+      },
+      {
+        "code": "tel",
+        "name": "Telugu"
+      },
+      {
+        "code": "spa",
+        "name": "Spanish"
+      },
+      {
+        "code": "fra",
+        "name": "French"
+      }
+    ],
+    "page_segmentation_mode": 3,
+    "min_long_side_px": 1600,
+    "max_long_side_px": 4500,
+    "retry_below_confidence": 88
+  }
+}
